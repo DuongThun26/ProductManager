@@ -1,0 +1,86 @@
+extends ../../layout/layout.pug
+include ../../mixins/filter-btn.pug
+include ../../mixins/form-search.pug
+include ../../mixins/pagination.pug
+include ../../mixins/status.pug
+
+block main 
+    h1 Trang danh mục sản phẩm
+    .card.mb-3
+        .card-header Bộ lọc và tìm kiếm 
+        .card-body
+            .row
+                .col-6 
+                    +formSearch(keyword)
+                     
+    .card.mb-3
+        .card-header Danh sách
+            - if (messages.success)
+                div(class="alert alert-success") #{messages.success}
+
+        .card-body 
+        .row
+            .col-4  
+                a(href='/admin/products-category/create')
+                    button(class='btn btn-success') + Tạo danh mục sản phẩm
+
+        table(
+            class="table table-hover table-sm"
+        )
+            thead 
+                tr  
+                    th STT 
+                    th Vị trí
+                    th Hình ảnh 
+                    th Tiêu đề 
+                    th Hành động 
+            tbody 
+                each item, index in data
+                    tr 
+                        td #{index + 1}
+                        td 
+                            input(
+                                type="number"
+                                name="position" 
+                                value=item.position
+                                min="1"
+                                style="width: 40px;text-align: center;"
+                            )
+                        td 
+                            img(src=item.thumbnail, alt=item.title width=100 height=auto)
+                        td  
+                            +status(item)
+                        td  
+                            a(href=`${prefixAdmin}/products/edit/${item.slug}`)
+                                button(
+                                    class="btn btn-warning btn-sm"
+                                    button-change-item 
+                                    data-id=item._id
+                                ) Sửa
+                            button(
+                                class="btn btn-danger btn-sm ml-1"
+                                button-delete-item 
+                                data-id=item._id
+                            ) Xóa
+                            a(href=`${prefixAdmin}/products/detail/${item.slug}`)
+                                button(
+                                    class="btn btn-info btn-sm ml-1"
+                                    button-view-item
+                                    data-id=item._id
+                                ) Xem
+
+    form(
+        action=""
+        method="POST"
+        id="form-change-status"
+        path=`${prefixAdmin}/products/change-status`
+    )
+
+    form(
+        action=""
+        method="POST"
+        id="form-delete-item"
+        path=`${prefixAdmin}/products/delete`
+    )
+    script(src="/admin/js/product.js")
+        

@@ -1,0 +1,37 @@
+extends ../../layout/layout.pug
+
+block main
+  .container
+    h1.mb-4 Tạo danh mục sản phẩm
+
+    if error
+      .alert.alert-danger #{error}
+
+    form(
+      method="POST" 
+      action="/admin/products-category/create"
+    )
+      .mb-3
+        label.form-label(for="title") Tên danh mục
+        input.form-control(type="text" id="title" name="title" required)
+
+      .mb-3
+        label.form-label(for="thumbnail") Ảnh thumbnail (URL)
+        input.form-control(type="text" id="thumbnail" name="thumbnail")
+
+      .mb-3
+        label.form-label(for="status") Trạng thái
+        select.form-select(name="status" id="status")
+          option(value="active") Hoạt động
+          option(value="inactive") Không hoạt động
+
+      .mb-3
+        label.form-label(for="parentId") Danh mục cha
+        input.form-control(type="text" id="parentId" name="parentId" placeholder="Nếu có")
+
+      .mb-3
+        label.form-label(for="position") Vị trí
+        input.form-control(type="number" id="position" name="position" value="0")
+
+      button.btn.btn-primary(type="submit") Lưu danh mục
+      a.btn.btn-secondary(href="/admin/products-category") Quay lại

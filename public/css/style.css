@@ -1,0 +1,36 @@
+.container {
+    padding: 0px;
+}
+.inner-logo img {
+    max-width: 50px;
+    max-height: 50px;
+}
+
+.inner-menu ul {
+    display: flex;
+}
+
+.inner-menu ul li {
+    padding: 5px;
+    margin: 20px;
+    list-style: none;
+}
+
+.footer {
+    background-color: bisque;
+    text-align: center;
+    padding: 2px;
+}
+
+.product-item {
+    border: 2px solid black;
+    text-align: center;
+}
+
+.inner-content {
+    background-color: rgb(226, 223, 43);
+}
+
+.inner-discount {
+    background-color: red;
+}
