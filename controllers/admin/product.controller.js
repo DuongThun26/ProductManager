@@ -104,7 +104,6 @@ const createProduct = async (req, res) => {
     else {
         req.body.position = parseInt(req.body.position);
     }
-    req.body.thumbnail = `/uploads/${req.file.filename}`;
     const product = new Product(req.body);
     await product.save();
     res.redirect("/admin/products");
@@ -135,9 +134,6 @@ const editProduct = async (req, res) => {
         req.body.discountPercentage = parseInt(req.body.discountPercentage);
         req.body.quantity = parseInt(req.body.quantity);
         req.body.position = parseInt(req.body.position);
-        if (req.file) {
-            req.body.thumbnail = `/uploads/${req.file.filename}`;
-        }
         await Product.updateOne({slug: req.params.slug}, req.body);
         req.flash("success", "Cập nhật sản phẩm thành công");
         res.redirect("/admin/products");

@@ -4,13 +4,10 @@ const bodyParser = require('body-parser')
 const session = require('express-session');
 const flash = require('express-flash');
 
-const cloud = require("./config/cloudinary");
 
 // Initialize express app
 const app = express();
 
-// Configure cloudinary
-cloud.connect();
 
 // Using middleware
 app.use(methodOverride('_method'))
